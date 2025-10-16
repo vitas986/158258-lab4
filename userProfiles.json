@@ -1,0 +1,93 @@
+{
+    "users": [{
+            "firstName": "Emma",
+            "lastName": "Thompson",
+            "email": "emma.t@example.com",
+            "dateOfBirth": "1990-05-18",
+            "address": {
+                "street": "567 Birch Lane",
+                "city": "Portland",
+                "state": "OR",
+                "zipCode": "97205"
+            },
+            "preferences": {
+                "theme": "dark",
+                "language": "English",
+                "notifications": true,
+                "subscription": true
+            }
+        },
+        {
+            "firstName": "Liam",
+            "lastName": "Garcia",
+            "email": "liam.g@example.com",
+            "dateOfBirth": "1985-11-30",
+            "address": {
+                "street": "890 Cedar Street",
+                "city": "Austin",
+                "state": "TX",
+                "zipCode": "78701"
+            },
+            "preferences": {
+                "theme": "light",
+                "language": "English",
+                "notifications": false,
+                "subscription": true
+            }
+        },
+        {
+            "firstName": "Olivia",
+            "lastName": "Chen",
+            "email": "olivia.c@example.com",
+            "dateOfBirth": "1998-02-14",
+            "address": {
+                "street": "234 Walnut Avenue",
+                "city": "San Francisco",
+                "state": "CA",
+                "zipCode": "94103"
+            },
+            "preferences": {
+                "theme": "system",
+                "language": "Chinese",
+                "notifications": true,
+                "subscription": false
+            }
+        },
+        {
+            "firstName": "Noah",
+            "lastName": "Kim",
+            "email": "noah.k@example.com",
+            "dateOfBirth": "1993-09-07",
+            "address": {
+                "street": "345 Pine Drive",
+                "city": "Denver",
+                "state": "CO",
+                "zipCode": "80202"
+            },
+            "preferences": {
+                "theme": "dark",
+                "language": "Korean",
+                "notifications": false,
+                "subscription": true
+            }
+        },
+        {
+            "firstName": "Sophia",
+            "lastName": "Martinez",
+            "email": "sophia.m@example.com",
+            "dateOfBirth": "1989-07-22",
+            "address": {
+                "street": "678 Spruce Court",
+                "city": "Miami",
+                "state": "FL",
+                "zipCode": "33101"
+            },
+            "preferences": {
+                "theme": "light",
+                "language": "Spanish",
+                "notifications": true,
+                "subscription": false
+            }
+        }
+    ]
+}

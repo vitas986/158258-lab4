@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    Classic literature literature catalogue XML file
+    Each book has a unique ID and includes the title, author, and price.
+-->
+
+<catalogue>
+    <book id="book1">
+        <title>Dream of the Red Chamber</title>
+        <author>Xueqin Cao</author>
+        <price>68.00</price>
+    </book>
+
+    <book id="book2">
+        <title>War and Peace</title>
+        <author>Leo Tolstoy</author>
+        <price>78.50</price>
+    </book>
+
+    <book id="book3">
+        <title>Journey to the West</title>
+        <author>Chengen Wu</author>
+        <price>59.80</price>
+    </book>
+
+    <book id="book4">
+        <title>Hamlet</title>
+        <author>William Shakespeare</author>
+        <price>32.00</price>
+    </book>
+    
+    <book id="book5">
+        <title>Romance of the Three Kingdoms</title>
+        <author>Guanzhong Luo</author>
+        <price>65.00</price>
+    </book>
+    
+    <book id="book6">
+        <title>One Hundred Years of Solitude</title>
+        <author>Gabriel García Márquez</author>
+        <price>49.50</price>
+    </book>
+</catalogue>
+    

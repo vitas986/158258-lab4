@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>User Profiles</title>
+    <style>
+         :root {
+            --gap: 16px;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 24px;
+            color: #333;
+        }
+        
+        h1 {
+            text-align: center;
+            margin: 0 0 20px;
+        }
+        /* Use grid layout to make 3 cards per row */
+        
+        .user-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--gap);
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+        /* Card design for each user */
+        
+        .user-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .user-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #222;
+        }
+        
+        .user-email {
+            color: #007bff;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+        
+        .user-info p {
+            margin: 4px 0;
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.4;
+        }
+        /* Page display adaptation */
+        
+        @media (max-width: 900px) {
+            .user-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 560px) {
+            .user-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>User Profiles</h1>
+
+    <!-- Container where user cards will be inserted -->
+    <div class="user-container" id="users"></div>
+
+    <script>
+        fetch('userProfiles.json')
+            .then(response => {
+                if (!response.ok)
+                    throw new Error('Fetch error: ' + response.status);
+                else
+                    return response.json(); // Convert response to JSON
+            })
+            .then(json => {
+                // Get the list of users from the JSON file
+                const users = json.users;
+                const usersDiv = document.getElementById('users');
+
+                // Loop through each user and create a card
+                users.forEach(user => {
+                    const card = document.createElement('div');
+                    card.className = 'user-card';
+
+                    // Create card content using template literals
+                    card.innerHTML = `
+            <div class="user-name">${user.firstName} ${user.lastName}</div>
+            <div class="user-email">${user.email}</div>
+            <div class="user-info">
+                <p><strong>firstName:</strong>${user.lastName}</p>
+                <p><strong>lastName:</strong>${user.firstName}</p>
+                <p><strong>dateOFBirth:</strong> ${user.dateOfBirth}</p>
+                <p><strong>Address:</strong> ${user.address.street}, ${user.address.city}, ${user.address.state}</p>
+                <p><strong>Zip:</strong> ${user.address.zipCode}</p>
+                <p><strong>Theme:</strong> ${user.preferences.theme}</p>
+                <p><strong>Language:</strong> ${user.preferences.language}</p>
+                <p><strong>Notifications:</strong> ${user.preferences.notifications}</p>
+                <p><strong>Subscribed:</strong> ${user.preferences.subscription}</p>
+            </div>
+            `;
+
+                    // Add the card to the page
+                    usersDiv.appendChild(card);
+                });
+            })
+            .catch(err => console.error('Fetch error: ' + err.message));
+    </script>
+</body>
+
+</html>

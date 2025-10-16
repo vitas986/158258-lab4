@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Book Catalogue</title>
+    <style>
+        /* The overall style of the webpage */
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        /* book-container */
+        
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            /* left justifying */
+            gap: 15px;
+        }
+        
+        .book-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            width: 220px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .book-author {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .book-price {
+            color: #007bff;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+
+
+<body>
+    <h1>Book Catalogue</h1>
+    <div class="book-container" id="book-list"></div>
+
+    <script>
+        // Read data from book.xml
+        fetch("book.xml")
+            .then(function(response) {
+                return response.text(); // Convert the content into text.
+            })
+            .then(function(xmlText) {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+                // Retrieve all elements from the "book"
+                const books = xmlDoc.getElementsByTagName("book");
+                const bookList = document.getElementById("book-list");
+                // Traverse each book and create the corresponding HTML elements
+                for (let i = 0; i < books.length; i++) {
+                    const book = books[i];
+
+                    const title = book.getElementsByTagName("title")[0].textContent;
+                    const author = book.getElementsByTagName("author")[0].textContent;
+                    const price = book.getElementsByTagName("price")[0].textContent;
+
+                    const bookCard = document.createElement("div");
+                    bookCard.className = "book-card";
+                    const titleDiv = document.createElement("div");
+                    titleDiv.className = "book-title";
+                    titleDiv.textContent = title;
+                    bookCard.appendChild(titleDiv);
+                    const authorDiv = document.createElement("div");
+                    authorDiv.className = "book-author";
+                    authorDiv.textContent = "by " + author;
+                    bookCard.appendChild(authorDiv);
+                    const priceDiv = document.createElement("div");
+                    priceDiv.className = "book-price";
+                    priceDiv.textContent = "$" + price;
+                    bookCard.appendChild(priceDiv);
+
+                    bookList.appendChild(bookCard);
+                }
+            })
+            .catch(function(error) {
+                console.log("Fetch error: " + error.message);
+            });
+    </script>
+</body>
+
+</html>
